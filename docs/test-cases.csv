@@ -1,0 +1,122 @@
+TC ID,Module,Scenario,Steps,Expected Result,Type,Priority,Automation,Status
+TC_LOGIN_001,Login,Login with valid credentials,Enter valid email and password; click Login,User lands on Dashboard; welcome name shown,Smoke,High,"Selenium, Playwright",Pass
+TC_LOGIN_002,Login,Login with wrong password,Valid email + wrong password,Error 'Invalid email or password' shown; stays on login,Functional,High,"Selenium, Playwright, Postman",Pass
+TC_LOGIN_003,Login,Login with unregistered email,Unknown email + any password,Error 'Invalid email or password',Functional,High,Selenium,Pass
+TC_LOGIN_004,Login,Login with empty email,Leave email blank; click Login,Error 'Email and password are required',Functional,Medium,Selenium,Pass
+TC_LOGIN_005,Login,Login with empty password,Leave password blank; click Login,Error 'Email and password are required',Functional,Medium,Selenium,Pass
+TC_LOGIN_006,Login,Login with both fields empty,Click Login on empty form,Validation error shown,Functional,Medium,Playwright,Pass
+TC_LOGIN_007,Login,Login with invalid email format,Enter 'abc' as email,"API returns 400, error shown",Functional,Medium,Postman,Pass
+TC_LOGIN_008,Login,Logout,Click Logout from dashboard,Redirected to login; token cleared,Smoke,High,"Selenium, Playwright",Pass
+TC_LOGIN_009,Login,Access protected URL without login,Open /transactions directly,Redirected to /login,Regression,High,"Selenium, Playwright",Pass
+TC_LOGIN_010,Login,Browser back after logout,"Logout, press browser Back",Protected page not shown; redirected to login,Regression,High,Manual,Pass
+TC_LOGIN_011,Login,Password field is masked,Type in password field,Characters displayed as dots,UI,Medium,Manual,Pass
+TC_LOGIN_012,Login,Password not returned in API,Inspect login response,No passwordHash field in body,Functional,High,"Postman, Playwright",Pass
+TC_LOGIN_013,Login,Login with leading/trailing spaces in email,' test@financeflow.com ',Behaviour documented (rejected/trimmed consistently),Functional,Low,Manual,Pass
+TC_LOGIN_014,Login,Login with SQL injection string,email = ' OR 1=1 --,Rejected with 401/400; no data leak,Functional,High,Manual,Pass
+TC_LOGIN_015,Login,Login with very long password (1000 chars),Paste 1000 chars,"Graceful 401, no 500",Functional,Low,Manual,Pass
+TC_LOGIN_016,Login,Enter key submits login form,Fill fields; press Enter,Login submitted,UI,Low,Manual,Pass
+TC_LOGIN_017,Login,Login page layout at 1366x768,Open /login,"No overlap, fields aligned",UI,Low,Manual,Pass
+TC_LOGIN_018,Login,Login page responsive on mobile width,Resize to 375px,Form fits without horizontal scroll,UI,Low,Manual,Pass
+TC_LOGIN_019,Login,Register new user,POST /auth/register with valid data,201 + token,Functional,Medium,Postman,Pass
+TC_LOGIN_020,Login,Register with existing email,Use seeded email,409 Conflict,Functional,Medium,"Postman, Playwright",Pass
+TC_LOGIN_021,Login,Register with short password,Password '123',400 Bad Request,Functional,Medium,Postman,Pass
+TC_LOGIN_022,Login,Protected API rejects random token,Bearer fake-token,401,Functional,High,Playwright,Pass
+TC_DASH_001,Dashboard,Dashboard loads after login,Login,Cards and recent table visible,Smoke,High,Selenium,Pass
+TC_DASH_002,Dashboard,Income total matches DB,Compare Income card with SQL,Values equal,Regression,High,Selenium,Pass
+TC_DASH_003,Dashboard,Expense total matches DB,Compare Expense card with SQL,Values equal,Regression,High,Selenium,Pass
+TC_DASH_004,Dashboard,Balance = income - expense,Check Balance card,Balance equals income minus expense,Regression,High,Selenium,Pass
+TC_DASH_005,Dashboard,Dashboard shows only current month,Add txn in previous month,Not included in totals,Functional,High,Manual,Pass
+TC_DASH_006,Dashboard,Transaction on 1st of month included,Add txn dated 1st,Included in totals,Functional,High,Manual,Pass
+TC_DASH_007,Dashboard,Transaction on last day of month included,Add txn dated last day,Included in totals,Functional,High,Manual,Pass
+TC_DASH_008,Dashboard,Recent list shows max 5 items,Have 8 txns,Only 5 most recent shown,Functional,Medium,Manual,Pass
+TC_DASH_009,Dashboard,Recent list ordered newest first,Check order,Descending by date,Functional,Medium,Manual,Pass
+TC_DASH_010,Dashboard,Empty state message,New user with no txns,'No transactions yet' shown,UI,Low,Manual,Pass
+TC_DASH_011,Dashboard,Large amounts formatted with separators,Txn of 1234567.89,"Shown as 12,34,567.89",UI,Medium,Manual,Pass
+TC_DASH_012,Dashboard,Totals update after new transaction,Add txn then open dashboard,Totals refreshed,Regression,High,Manual,Pass
+TC_DASH_013,Dashboard,Totals update after delete,Delete txn then open dashboard,Totals refreshed,Regression,High,Manual,Pass
+TC_DASH_014,Dashboard,Negative balance display,Expense > income,Balance shown with minus sign,Functional,Medium,Manual,Pass
+TC_DASH_015,Dashboard,Dashboard shows user's name,Login,Welcome contains user's name,Functional,Low,"Selenium, Playwright",Pass
+TC_DASH_016,Dashboard,Nav links highlight active page,Click each nav item,Active link bold,UI,Low,Manual,Pass
+TC_DASH_017,Dashboard,Dashboard data isolation,Login as other user,Sees only own totals,Functional,High,Manual,Pass
+TC_EXP_001,Expense Tracking,Add expense with valid data,Fill amount/category/date; Add,Row added; DB row exists,Smoke,High,"Selenium, Playwright, Postman",Pass
+TC_EXP_002,Expense Tracking,Add income with valid data,Type=Income; Add,Row added with type INCOME,Functional,High,Playwright,Pass
+TC_EXP_003,Expense Tracking,Amount = 0 rejected,Enter 0,Error mentions amount,Functional,High,"Selenium, Playwright, Postman",Pass
+TC_EXP_004,Expense Tracking,Negative amount rejected,Enter -10,Error mentions amount,Functional,High,"Selenium, Playwright, Postman",Pass
+TC_EXP_005,Expense Tracking,Minimum amount 0.01 accepted,Enter 0.01,Saved as 0.01,Functional,High,Playwright,Pass
+TC_EXP_006,Expense Tracking,Three decimal places rejected,Enter 10.555,Error mentions amount,Functional,High,"Selenium, Playwright",Pass
+TC_EXP_007,Expense Tracking,Amount with non-numeric text,Enter 'abc',"Rejected, no crash",Functional,Medium,Manual,Pass
+TC_EXP_008,Expense Tracking,Max amount boundary 9999999999.99,Enter max,Saved correctly,Functional,Medium,Manual,Pass
+TC_EXP_009,Expense Tracking,Amount above max boundary,Enter 99999999999.99,Rejected,Functional,Medium,Manual,Pass
+TC_EXP_010,Expense Tracking,Description at 200 chars,Enter 200 chars,Saved,Functional,Low,Manual,Pass
+TC_EXP_011,Expense Tracking,Description at 201 chars,Enter 201 chars,Rejected (400),Functional,Low,Manual,Pass
+TC_EXP_012,Expense Tracking,Blank description allowed,Leave empty,Saved,Functional,Low,Manual,Pass
+TC_EXP_013,Expense Tracking,Missing category rejected,Send without category (API),400,Functional,Medium,"Postman, Playwright",Pass
+TC_EXP_014,Expense Tracking,Missing date rejected,Send without date (API),400,Functional,Medium,"Postman, Playwright",Pass
+TC_EXP_015,Expense Tracking,Invalid type rejected,type=GIFT,400,Functional,Medium,"Postman, Playwright",Pass
+TC_EXP_016,Expense Tracking,Invalid date 2026-02-30 rejected,Send impossible date,400,Functional,Medium,Playwright,Pass
+TC_EXP_017,Expense Tracking,Future dated transaction,Date next year,Behaviour per requirement (accepted),Functional,Low,Manual,Pass
+TC_EXP_018,Expense Tracking,Leap-day transaction 2028-02-29,Add txn,Saved and shown,Functional,Low,Manual,Pass
+TC_EXP_019,Expense Tracking,Update transaction amount,PUT with new amount,200 and updated value in DB,Functional,High,Postman,Pass
+TC_EXP_020,Expense Tracking,Delete transaction,Click Delete,Row removed; DB row gone,Regression,High,"Selenium, Playwright, Postman",Pass
+TC_EXP_021,Expense Tracking,Delete non-existent id,DELETE /transactions/99999999,404,Functional,Medium,"Playwright, Postman",Pass
+TC_EXP_022,Expense Tracking,Form cleared after add,Add txn,Amount and description reset,UI,Low,Manual,Pass
+TC_EXP_023,Expense Tracking,Duplicate submit (double click),Double-click Add,Only one row created,Regression,High,Manual,Pass
+TC_EXP_024,Expense Tracking,XSS in description,<script>alert(1)</script>,"Rendered as text, no script runs",Functional,High,Manual,Pass
+TC_EXP_025,Expense Tracking,Special characters in description,"é ñ ₹ & ' """,Saved and displayed correctly,Functional,Low,Manual,Pass
+TC_EXP_026,Expense Tracking,Amount displayed with 2 decimals,Add 5,Shown as 5.00,UI,Medium,Playwright,Pass
+TC_EXP_027,Expense Tracking,API-created txn visible in UI,"Create via API, refresh UI",Row visible with same amount,Regression,High,Playwright,Pass
+TC_BUD_001,Budgets,Create budget for category/month,Set Food 5000,Budget row displayed,Smoke,High,Postman,Pass
+TC_BUD_002,Budgets,Zero limit rejected,Limit 0,Error mentions limit,Functional,High,"Selenium, Postman",Pass
+TC_BUD_003,Budgets,Negative limit rejected,Limit -5,400,Functional,Medium,Manual,Pass
+TC_BUD_004,Budgets,Duplicate budget rejected,Same category+month twice,409 'already exists',Functional,High,"Selenium, Postman",Pass
+TC_BUD_005,Budgets,Invalid month format,month=2026-13,400,Functional,Medium,"Postman, Playwright",Pass
+TC_BUD_006,Budgets,Spent equals sum of expenses,Add expenses in category,Spent = sum from DB,Regression,High,Playwright,Pass
+TC_BUD_007,Budgets,Income not counted in spent,Add income in same category,Spent unchanged,Functional,High,Manual,Pass
+TC_BUD_008,Budgets,Remaining = limit - spent,Check row,Math correct to 2 decimals,Regression,High,Postman,Pass
+TC_BUD_009,Budgets,Exceeded budget highlighted,Spend over limit,Remaining negative and red,Functional,High,Playwright,Pass
+TC_BUD_010,Budgets,Spend exactly at limit,Spent == limit,Remaining 0.00; not exceeded,Functional,Medium,Manual,Pass
+TC_BUD_011,Budgets,Expense on last day counted in month,Expense dated month-end,Included in spent,Functional,High,Manual,Pass
+TC_BUD_012,Budgets,Expense on first day of next month excluded,Expense dated next 1st,Not in spent,Functional,High,Manual,Pass
+TC_BUD_013,Budgets,Delete budget,DELETE /budgets/{id},204 and row removed,Functional,Medium,Playwright,Pass
+TC_BUD_014,Budgets,Delete other user's budget,Other token,403,Functional,High,Manual,Pass
+TC_BUD_015,Budgets,Month picker switches data,Change month,Rows refresh,UI,Low,Manual,Pass
+TC_BUD_016,Budgets,Budget isolation between users,Login as other user,Own budgets only,Functional,High,Manual,Pass
+TC_TXN_001,Transactions,List shows newest first,Open page,Sorted by date desc,Functional,Medium,Manual,Pass
+TC_TXN_002,Transactions,List shows only own transactions,Login as other user,No data from test user,Functional,High,Playwright,Pass
+TC_TXN_003,Transactions,Other user cannot edit my txn,PUT with other token,403,Functional,High,Playwright,Pass
+TC_TXN_004,Transactions,Other user cannot delete my txn,DELETE with other token,403,Functional,High,Playwright,Pass
+TC_TXN_005,Transactions,Other user cannot read my txn in list,GET with other token,Not in list,Functional,High,Playwright,Pass
+TC_TXN_006,Transactions,Missing token rejected,GET without token,401,Functional,High,"Playwright, Postman",Pass
+TC_TXN_007,Transactions,Response time under 1s,Measure list API,< 1000 ms,Functional,Low,Postman,Pass
+TC_TXN_008,Transactions,Large list (1000 rows) renders,Load 1000 txns,Page usable,Functional,Low,Manual,Pass
+TC_TXN_009,Transactions,Table columns aligned,View table,Amounts right aligned/consistent,UI,Low,Manual,Pass
+TC_TXN_010,Transactions,Amount stored with 2 decimal precision,Check DB column,"DECIMAL(12,2)",Functional,High,Manual,Pass
+TC_TXN_011,Transactions,Create returns 201 with id,POST valid,201 + id,Smoke,High,"Postman, Playwright",Pass
+TC_TXN_012,Transactions,Malformed JSON body,Send broken JSON,"400, no stack trace",Functional,Medium,Manual,Pass
+TC_TXN_013,Transactions,Empty list returns [],New user,200 + [],Functional,Low,Manual,Pass
+TC_TXN_014,Transactions,Rapid successive creates keep totals correct,Create 20 txns quickly,Sum matches DB,Regression,Medium,Manual,Pass
+TC_TXN_015,Transactions,Update txn of other user returns 403 not 404,"Existing id, wrong owner",403,Functional,Medium,Playwright,Pass
+TC_RPT_001,Reports,Report for valid range,Select from/to; Generate,Income/expense/balance shown,Smoke,High,"Playwright, Postman",Pass
+TC_RPT_002,Reports,Boundary dates inclusive,Txns on from and to day,Both included,Regression,High,Playwright,Pass
+TC_RPT_003,Reports,Txn just outside range excluded,Txn day before/after,Excluded,Regression,High,Playwright,Pass
+TC_RPT_004,Reports,Empty range returns zeros,Range with no data,0 / 0 / 0,Functional,Medium,Playwright,Pass
+TC_RPT_005,Reports,to before from rejected,to < from,400 + error shown,Functional,High,"Playwright, Postman",Pass
+TC_RPT_006,Reports,Same day range,from = to,Only that day's txns,Functional,Medium,Playwright,Pass
+TC_RPT_007,Reports,Rounding: 0.1 + 0.2,Two txns 0.10 and 0.20,Total exactly 0.30,Regression,High,Playwright,Pass
+TC_RPT_008,Reports,Large totals,Sum above 1 crore,"Exact, no float drift",Functional,Medium,Manual,Pass
+TC_RPT_009,Reports,Balance = income - expense,Check any range,Equation holds,Regression,High,"Postman, Playwright",Pass
+TC_RPT_010,Reports,Report matches SQL,Compare UI/API with SQL query,Identical,Regression,High,"Selenium (DbUtil), Manual",Pass
+TC_RPT_011,Reports,Report scoped to logged-in user,"Other user, same range",Different totals,Functional,High,Manual,Pass
+TC_RPT_012,Reports,Bad date format,from=30-11-2026,400,Functional,Medium,Postman,Pass
+TC_RPT_013,Reports,Missing token,No Authorization header,401,Functional,High,"Postman, Playwright",Pass
+TC_RPT_014,Reports,Missing from/to params,Omit params,400,Functional,Medium,Manual,Pass
+TC_RPT_015,Reports,Year boundary range,2025-12-31 to 2026-01-01,Both days counted,Functional,Medium,Manual,Pass
+TC_RPT_016,Reports,Report with 5000 txns performance,Run big range,< 2s,Functional,Low,Manual,Pass
+TC_X_001,Cross-cutting,UI vs API vs DB parity for one txn,Create via UI; read via API and SQL,All three show same amount/date,Regression,High,"Selenium, Playwright",Pass
+TC_X_002,Cross-cutting,CORS allows frontend origin,Call API from :5173,No CORS error,Smoke,Medium,Manual,Pass
+TC_X_003,Cross-cutting,Page refresh keeps session,Refresh dashboard,Still logged in,Functional,Medium,Manual,Pass
+TC_X_004,Cross-cutting,Invalid token after restart,"Restart backend, reuse old token",401 and redirect to login,Functional,Medium,Manual,Pass
+TC_X_005,Cross-cutting,Chrome / Firefox parity,Run smoke suite on both,Same results,Regression,Medium,Playwright,Pass
+TC_X_006,Cross-cutting,Timezone does not shift dates,Change browser TZ,Txn date unchanged,Functional,High,Manual,Pass
+TC_X_007,Cross-cutting,No console errors on any page,Open each page with DevTools,No red errors,UI,Low,Manual,Pass
+TC_X_008,Cross-cutting,Keyboard navigation through forms,Tab through fields,Logical order,UI,Low,Manual,Pass

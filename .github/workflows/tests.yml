@@ -1,0 +1,52 @@
+name: API + UI tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: financeflow
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Start backend
+        working-directory: backend
+        run: nohup mvn -q spring-boot:run > ../backend.log 2>&1 &
+
+      - name: Start frontend
+        working-directory: frontend
+        run: |
+          npm ci || npm install
+          nohup npm run dev > ../frontend.log 2>&1 &
+
+      - name: Wait for services
+        run: |
+          npx --yes wait-on http://localhost:5173 http://localhost:8080/api/transactions --validateStatus "status => status < 500" -t 120000
+
+      - name: Run Playwright tests
+        working-directory: playwright-tests
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+          npx playwright test --project=chromium
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-tests/playwright-report
